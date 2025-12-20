@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TruthOverlay</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Modern Apple Font (Inter) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="glass-container">
+        <div class="top-bar">
+            <div class="window-controls">
+                <i class="fa-solid fa-plus" title="New Tab"></i>
+                <i class="fa-solid fa-minus" title="Close App"></i>
+                <i class="fa-solid fa-gear" title="Settings"></i>
+            </div>
+        </div>
+
+        <div class="tab-bar" id="tab-bar">
+            <!-- Tabs will be dynamically added here -->
+        </div>
+
+        <div class="content-area" id="content-area">
+            <!-- Content for each tab will be managed dynamically -->
+        </div>
+
+        <!-- Quick Actions Bar -->
+        <div class="quick-actions">
+            <button class="action-btn" id="btn-clipboard" title="Check Clipboard">
+                <i class="fa-regular fa-clipboard"></i> Check Clipboard
+            </button>
+            <button class="action-btn" id="btn-image" title="Attach Image">
+                <i class="fa-regular fa-image"></i> Attach Image
+            </button>
+            <button class="action-btn" id="btn-screen-capture" title="Toggle Screen Capture Mode">
+                <i class="fa-solid fa-camera"></i> Screen Cap
+            </button>
+            <input type="file" id="image-input" accept="image/jpeg,image/png,image/webp" style="display: none;">
+        </div>
+
+        <!-- Voice Mode Visualizer (Placeholder) -->
+        <div class="voice-visualizer hidden" id="voice-visualizer">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+
+        <div class="bottom-bar">
+            <div class="left-controls">
+                <div class="brand-logo">TruthOverlay</div>
+            </div>
+            <div class="right-controls">
+                <i class="fa-solid fa-microphone" id="btn-voice" title="Voice Mode"></i>
+                <i class="fa-solid fa-moon" id="btn-theme" title="Toggle Theme"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Settings</h3>
+                <i class="fa-solid fa-xmark" id="close-settings-btn"></i>
+            </div>
+
+            <div class="input-group">
+                <label for="openrouter-key">OpenRouter API Key (Optional)</label>
+                <input type="password" id="openrouter-key" placeholder="sk-or-...">
+                <small>Required to fix rate limits & use custom models.</small>
+            </div>
+
+            <div class="input-group">
+                <label for="model-id">AI Model ID</label>
+                <input type="text" id="model-id" placeholder="x-ai/grok-4.1-fast">
+            </div>
+
+            <div class="input-group">
+                <label for="opacity-slider">Window Opacity: <span id="opacity-value">100%</span></label>
+                <input type="range" id="opacity-slider" min="0.2" max="1" step="0.05" value="1">
+            </div>
+
+            <hr class="separator">
+
+            <div class="input-group checkbox-group">
+                <input type="checkbox" id="web-search-toggle">
+                <label for="web-search-toggle">Enable Web Search</label>
+            </div>
+
+            <div id="search-settings" class="hidden">
+                <div class="input-group">
+                    <label for="google-key">Google Custom Search API Key</label>
+                    <input type="password" id="google-key" placeholder="AIzaSy...">
+                </div>
+                <div class="input-group">
+                    <label for="google-cx">Search Engine ID (CX)</label>
+                    <input type="text" id="google-cx" placeholder="012345...">
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button id="save-settings">Save</button>
+                <button id="cancel-settings" class="secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+
+</html>
